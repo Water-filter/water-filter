@@ -15,19 +15,18 @@ window.CONFIG = {
   // Set a number, for example 10. Leave null until you know it.
   talkMinutes: null,
 
-  // Group members. Names are left empty on purpose, so no names appear
-  // anywhere. Type a name (and ID) between the quotes to show it again.
+  // Group members. Names appear ONLY on the cover slide.
   students: {
-    A: { name: "", id: "" },
-    B: { name: "", id: "" },
-    C: { name: "", id: "" }
+    A: { name: "Alghayda Alkharusi", id: "" },
+    B: { name: "Wed Alhabsi", id: "" },
+    C: { name: "Mai Alrubkhi", id: "" }
   },
 
   // Who speaks in each section. Use "A", "B", "C" or null (no label).
   speakers: {
     intro:  null,   // title + outline
-    part1:  "A",    // Overview and Evaluation
-    part2:  "B",    // Reflection
+    part1:  null,   // Overview and Evaluation (set "A" to show a speaker tag)
+    part2:  null,   // Reflection (set "B" to show a speaker tag)
     closing: null   // Thank you / questions
   }
 };

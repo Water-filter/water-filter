@@ -415,3 +415,6 @@ body.shot .hotspot::after { animation: none; opacity: 0; }
 .scale-marks { position: relative; height: 0; }
 .mk { display: none; }
 .s-future .idea p { font-size: 34px; } .s-future .idea h3 { font-size: 44px; }
+.m-role { font-family: var(--hand); font-size: 28px; color: var(--water-deep); min-width: 130px; }
+.s-title .members li { font-size: 32px; gap: 16px; }
+.s-title .m-name { min-width: 0; }

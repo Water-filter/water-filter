@@ -53,7 +53,7 @@
         <h1 class="big-title" data-a="title">${esc(C.title)}</h1>
         <p class="subtitle" data-a>${esc(C.subtitle)}</p>
         <ul class="members">
-          ${named().map((s) => `<li data-a><span class="m-name">${esc(s.name)}</span> <span class="m-id">${s.id ? t(s.id) : ""}</span></li>`).join("")}
+          ${["A", "B", "C"].filter((k) => String(C.students[k].name || "").trim()).map((k) => `<li data-a><span class="m-role">Student ${k}</span><span class="m-name">${esc(C.students[k].name)}</span>${C.students[k].id ? ` <span class="m-id">${t(C.students[k].id)}</span>` : ""}</li>`).join("")}
         </ul>
         <p class="hint" data-a>Press ? for keys</p>
       </div>
@@ -280,7 +280,6 @@
       <div class="title-text">
         <h1 class="big-title" data-a="title">Thank you</h1>
         <p class="questions" data-a>Any questions?</p>
-        <ul class="members small">${named().map((s) => `<li data-a>${esc(s.name)}</li>`).join("")}</ul>
       </div>
       <div class="title-art" data-a="art">${I.bottle({})}</div>
     </div>` });
