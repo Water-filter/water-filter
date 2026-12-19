@@ -105,3 +105,30 @@ window.DATA = {
     { title: "The water flow problem", line: "Reducing gaps and controlling water flow can improve filtration." }
   ]
 };
+
+/* Extra slides the student supplied (shown before Thank you) */
+window.DATA.extraChallenges = [
+  { title: "Challenge 1: Water Clarity", vis: "clarity",
+    problem: "During our first trials, filtered water was not clear enough. Some dirt particles remained visible.",
+    solution: "We refined our filtration layers and rinsed the materials thoroughly to improve water clarity." },
+  { title: "Challenge 2: Choosing the Right Sand", vis: "sand", caption: "Comparing different sand samples",
+    problem: "Each member brought different sand. Some types made the water dirtier instead of filtering it.",
+    solution: "We tested each sand sample individually and selected the cleanest fine sand for the filter." },
+  { title: "Challenge 3: Time Management", vis: "time", caption: "Scheduling around university exams",
+    problem: "Due to university exams and assignments, meeting together to record the video was difficult.",
+    solution: "We divided video segments clearly and coordinated flexible slots around our exam schedules." }
+];
+window.DATA.extraMods = [
+  { text: "Selected more suitable types of sand." },
+  { text: "Improved the arrangement of the filter layers." },
+  { text: "Tested different amounts of activated charcoal.", sub: "20 g, 40 g, and 60 g." }
+];
+window.DATA.extraFuture = [
+  { title: "Smart Water Sensor", line: "Monitor water clarity continuously.", img: "img/future-sensor.png" },
+  { title: "Activated Carbon", line: "Reduce unwanted chemicals.", img: "img/future-carbon.png" },
+  { title: "Membrane Filtration", line: "Remove very small particles.", img: "img/future-membrane.png" }
+];
+window.DATA.extraLearned = [
+  { title: "Design Process", line: "Plan, test, evaluate, and improve.", img: "img/learn-design-process.png" },
+  { title: "Teamwork", line: "Share roles, ideas, and goals.", img: "img/learn-teamwork.png" }
+];

@@ -70,8 +70,14 @@ window.NOTES = {
   },
   learnProblem: {
     points: ["Tell the charcoal story in 3 steps: notice, find cause, test.", "Then the water flow problem.", "Lesson: test, observe, change one thing."],
-    link: "\"That brings us to the end of our presentation.\""
+    link: "\"We also faced some other challenges.\""
   },
+  xchallenge1: { points: ["First trials: water not clear enough, dirt visible.", "Fix: refined the layers and rinsed the materials."], link: "\"Our next challenge was the sand.\"" },
+  xchallenge2: { points: ["Each member brought different sand; some made water dirtier.", "Fix: tested each sample and chose the cleanest fine sand."], link: "\"The last challenge was time.\"" },
+  xchallenge3: { points: ["Exams and assignments made meeting hard.", "Fix: clear video segments and flexible slots."], link: "\"After the trials, we made these changes.\"" },
+  xmods: { points: ["More suitable sand.", "Better layer arrangement.", "Charcoal tested at 20 g, 40 g and 60 g."], link: "\"Looking ahead, we could add more.\"" },
+  xfuture: { points: ["Smart sensor: monitor clarity continuously.", "Activated carbon: reduce chemicals.", "Membrane: remove very small particles."], link: "\"Finally, what we learned overall.\"" },
+  xlearned: { points: ["Design process: plan, test, evaluate, improve.", "Teamwork: share roles, ideas and goals."], link: "\"That brings us to the end of our presentation.\"" },
   thanks: {
     points: ["Thank the audience and the instructor.", "Invite questions.", "If unsure: 'That's a good question; we didn't test that, but...'"],
     link: ""

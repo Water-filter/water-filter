@@ -275,6 +275,69 @@
       ${D.learningProblem.map((f, i) => `<article class="idea wide" data-a="card"><div class="icon">${I.ICONS[i ? "wall" : "search"]}</div><div><h3>${t(f.title)}</h3><p>${t(f.line)}</p></div></article>`).join("")}
     </div>` });
 
+  /* ===== Extra slides from the student (before Thank you) ===== */
+  const svgFig = (svg, caption, cls) => `<figure class="photo missing ${cls || ""}" data-a="photo">
+      <div class="photo-inner"><div class="photo-missing">${svg}</div></div>
+      ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}
+    </figure>`;
+  const xVis = {
+    clarity: () => `<div class="before-after">
+        ${svgFig(I.cup("muddy", "Cloudy water"), "Before: cloudy water", "tilt-l")}
+        <svg class="ba-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 22 C24 8 50 8 72 20 M58 8 L74 20 L58 32" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ${svgFig(I.cup("clear", "Clearer water"), "After: clearer water", "tilt-r")}
+      </div>`,
+    sand: (c) => svgFig(`<svg class="illus" viewBox="0 0 300 300" aria-hidden="true">
+        <path d="M150 50 L230 88 L150 126 L70 88 Z" fill="#C49A63"/>
+        <path d="M70 112 L150 150 L230 112" fill="none" stroke="#C49A63" stroke-width="22" stroke-linejoin="round"/>
+        <path d="M70 140 L150 178 L230 140" fill="none" stroke="#C49A63" stroke-width="22" stroke-linejoin="round"/>
+        <circle cx="85" cy="235" r="30" fill="#A87B50" stroke="#1A1A1A" stroke-width="4"/>
+        <circle cx="150" cy="235" r="30" fill="#D4B183" stroke="#1A1A1A" stroke-width="4"/>
+        <circle cx="215" cy="235" r="30" fill="#E8D3A8" stroke="#1A1A1A" stroke-width="4"/></svg>`, c, "tilt-r ch-photo"),
+    time: (c) => svgFig(`<svg class="illus" viewBox="0 0 300 300" aria-hidden="true">
+        <rect x="70" y="50" width="160" height="140" rx="16" fill="#2F7397"/>
+        <rect x="70" y="50" width="160" height="38" rx="16" fill="#2F7397"/>
+        <rect x="104" y="34" width="14" height="34" rx="7" fill="#2F7397"/><rect x="182" y="34" width="14" height="34" rx="7" fill="#2F7397"/>
+        ${[0,1,2].map(c => [0,1].map(r => `<rect x="${98 + c*40}" y="${108 + r*38}" width="26" height="24" rx="5" fill="#F3F7F9"/>`).join("")).join("")}
+        <circle cx="122" cy="240" r="26" fill="#E07A5F"/><path d="M122 226 V241 L132 248" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <rect x="164" y="224" width="36" height="32" rx="6" fill="#4CB782"/><path d="M200 240 L222 226 V254 Z" fill="#4CB782"/></svg>`, c, "tilt-r ch-photo")
+  };
+  D.extraChallenges.forEach((ch, i) => {
+    S.push({ id: "xchallenge" + (i + 1), sec: "part2", bg: i === 1 ? "bg-water" : "bg-paper", title: ch.title,
+      html: () => `${header(esc(ch.title), "part2", "sand")}
+      <div class="challenge ch-x">
+        <div class="pair">
+          <section class="note prob" data-a="card"><h3>Problem</h3><p>${t(ch.problem)}</p></section>
+          <svg class="pair-arrow" viewBox="0 0 40 60" aria-hidden="true" data-a><path d="M20 4 C16 22 24 34 20 52 M8 40 L20 54 L32 40" fill="none" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <section class="note sol" data-a="card"><h3>Solution</h3><p>${t(ch.solution)}</p></section>
+        </div>
+        <div class="ch-visual">${xVis[ch.vis](ch.caption)}</div>
+      </div>` });
+  });
+
+  S.push({ id: "xmods", sec: "part2", bg: "bg-mint", title: "Modifications After the Trials",
+    html: () => `${header("Modifications After the Trials", "part2", "blue")}
+      <ol class="mods">
+        ${D.extraMods.map((m, i) => `<li class="sticky s${i % 3}" data-a="card"><span class="mod-n">${i + 1}</span><p>${t(m.text)}${m.sub ? `<span class="mod-sub" style="display:block">${t(m.sub)}</span>` : ""}</p></li>`).join("")}
+      </ol>` });
+
+  S.push({ id: "xfuture", sec: "part2", bg: "bg-water", title: "Future modifications (2)",
+    html: () => `${header("Future modifications", "part2", "sand")}
+      <div class="cards3 x-imgcards">
+        ${D.extraFuture.map((f) => `<article class="idea" data-a="card"><div class="x-img"><img src="${esc(f.img)}" alt="${esc(f.title)}"></div><h3>${t(f.title)}</h3><p>${t(f.line)}</p></article>`).join("")}
+      </div>` });
+
+  S.push({ id: "xlearned", sec: "part2", bg: "bg-paper", title: "What We Learned",
+    html: () => `${header("What We Learned", "part2", "blue")}
+    <div class="loop" data-a>
+      <span>Plan</span><svg viewBox="0 0 50 20"><path d="M2 10 H44 M36 3 L46 10 L36 17" fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Test</span><svg viewBox="0 0 50 20"><path d="M2 10 H44 M36 3 L46 10 L36 17" fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Evaluate</span><svg viewBox="0 0 50 20"><path d="M2 10 H44 M36 3 L46 10 L36 17" fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Improve</span>
+    </div>
+    <div class="cards2 x-imgcards">
+      ${D.extraLearned.map((f) => `<article class="idea" data-a="card"><div class="x-img"><img src="${esc(f.img)}" alt="${esc(f.title)}"></div><h3>${t(f.title)}</h3><p>${t(f.line)}</p></article>`).join("")}
+    </div>` });
+
   S.push({ id: "thanks", sec: "closing", bg: "bg-water", title: "Thank you",
     html: () => `<div class="title-wrap thanks">
       <div class="title-text">
